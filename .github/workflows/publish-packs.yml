@@ -6,6 +6,8 @@ on:
       - 'assets/packs/**'
       - 'assets/boot_animations/*.gif'
       - 'tools/publish_boot.py'
+      - 'tools/test_*.py'
+      - 'tools/convert_wallpaper.py'
       - 'tools/build_pack.py'
       - 'tools/publish_packs.py'
       - '.github/workflows/publish-packs.yml'

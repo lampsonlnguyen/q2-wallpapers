@@ -1,19 +1,6 @@
 # Q2 Wallpapers
 
-A shared, public wallpaper library for the Shanling Q2 running [Q2 Pod](https://github.com/DiamondBond/q2-pod). These wallpapers are intended for **any Q2 card app**, including [Q2 Ambient](https://github.com/lampsonlnguyen/q2-ambient), music players, clocks, games, screensavers and other applications that support custom backgrounds.
-
-The library is independent of any application. No GitHub account, API token, or additional firmware service is required to download public packs.
-
-## Install the Wallpapers card app
-
-Download `wallpapers.zip` from the card app release, extract it at the SD card root, then open **Library → Apps → Wallpapers**. Enable Wi-Fi before opening the app. The store downloads from GitHub, caches the catalog and thumbnails, and installs verified packs into `/mnt/mmc/lockscreenimage/packs/<id>-<version>/` (the SD card's `/lockscreenimage/packs/` folder). Installed packs remain available offline and independent of the card app's own `.wallpapers/` folder.
-
-- Wheel or Previous/Next: browse rows or switch tabs (side buttons switch tabs).
-- Centre opens a collection, then opens the highlighted wallpaper in a clean full-screen preview. The gallery displays six thumbnails per page. Play/Pause or the button at the bottom downloads or removes a pack (removal asks first, with Cancel chosen).
-- Tap a row to select; tap the selected row to act.
-- Play/Pause in the store, or Refresh Catalog in Settings, fetches the catalog; Return backs out or cancels a download. In a full-screen preview, wheel, side buttons or horizontal swipes browse images. Centre shows the temporary name overlay. Installed collections work offline. Remote full-screen previews use 188 × 160 images scaled to the display; installed previews use native resolution. The app looks as Q2 Pod does: it reads the theme, its accent, Light Mode and Rounded Corners, a card theme under Minimal and Modern, and Q2_POPUP for its prompts, in the firmware's typefaces.
-
-Ambient reads completed shared packs automatically at launch and when opening its wallpaper picker. The downloader never modifies native lock-screen images except through the explicit Lock Screen Images export action; Ambient does not modify them. Only the managed `packs/` subtree is used; the ZIP is staged and validated before it becomes visible. Other apps can read the same managed directories without maintaining their own copy.
+Content-only repository for [Q2 Toolbox](https://github.com/lampsonlnguyen/q2-toolbox) and other compatible Q2 Pod apps. Install Toolbox to browse and download wallpapers and boot animations. This repository does not build a card app.
 
 ## Download wallpapers
 
@@ -170,34 +157,12 @@ The script creates `dist/<id>.zip` of 375 × 320 RGB565 images, generates both v
 
 Check the artwork's associated license or attribution before redistributing it in another app or bundle. Public repository access alone does not establish a license for every image. Contributors should provide the source, author and redistribution terms for their artwork.
 
-## Current status
-
-The standalone downloader, catalog, pack builder and converter are available in source. The content publishing workflow maintains the live catalog independently of app releases; support in other apps depends on their shared-folder integration.
-
-### Shared favorites
-
-My Wallpapers includes All Wallpapers and Favourites. In a downloaded full-screen preview press Play/Pause to toggle a favourite, or tap the heart on the visible overlay. The shared file `lockscreenimage/packs/.favorites.tsv` stores one `pack-id/image-id` per line (ASCII, no version, sorted). Other clients may read it without copying artwork. Favorites survive pack updates; missing images are ignored. The store does not delete a favorite reference when a pack is removed so it can return after reinstall.
-
-### Updates and storage
-
-The Updates tab lists installed collections whose advertised version differs. Installing the current version validates and commits it before retiring older managed versions of the same collection; failed downloads retain the existing pack. Old folders containing unexpected user files are preserved. Favorites are version-independent. Settings (the dots, top right) shows installed image bytes, preview-cache bytes and free SD space, with a confirmed Clear Preview Cache action that preserves catalog, favorites and all artwork. Play/Pause on the home screen refreshes the catalog.
-
-### System language
-
-Wallpapers reads `[Q2POD] LANG` from `/mnt/data/config.ini` and loads exact shared label rows (`key == English`) from `/mnt/data/q2-lang-<code>.tsv`. There are no app-specific translation files. Missing labels and unsupported glyphs fall back to English. Collection and image names are content metadata and are not translated. English and Western European text is drawn in the faces of `fonts/`, baked by `tools/font.py` from Liberation Sans and TeX Gyre Heros at the sizes the app uses. A text with any other letter is drawn in the compact glyphs the build generates from Noto Sans (Latin, Vietnamese, Greek, Cyrillic, Japanese, Korean and Chinese), at one size; source font files are not packaged. Complex script shaping is not implemented. Building locally requires Pillow, fontTools, fonts-noto-core and fonts-noto-cjk.
 
 ## RGBA8888 packs (protocol v2)
 
 New clients fetch `catalog-v2.txt` (`AMBIENT-PACKS-2`), with the same seven TSV fields. Versions begin `2-` and full images end `.rgba8888`: 375 × 320, 480,000 bytes, row-major R,G,B,A bytes, opaque alpha 255. A v2 pack can contain up to 40 images and its ZIP can be at most 16 MiB. A full 40-image pack expands to 19,200,000 bytes. Collection covers and individual previews stay RGB565. The old `catalog.txt` remains frozen for v1 clients. Existing installed v1 packs remain readable; installing a v2 update retires safe older versions and preserves stable favorites. Native custom lock-screen picker expects image files, not a guaranteed raw-file interface; export PNG for firmware selection. Converter accepts `.rgba8888` output.
 
-### Clickwheel sensitivity
-
-The app reads Q2 Pod's `[Q2POD] WHEELSENSITIVITY` at launch (default 50%, 28 raw units per step). Raw travel is accumulated using the same 140 ms idle reset as Ambient, discarding partial travel on reversal or button/touch input. Timing uses datagram arrival, not rendering time; partial movement does not trigger a redraw. No extra acceleration is applied to menus or wallpaper galleries.
-
-### Lock Screen Images
-
-Open My Wallpapers → Lock Screen Images to browse downloaded artwork. Highlight an image and press Play/Pause or tap Add to Lock Screen to export a full-resolution 375 × 320 PNG. Selected images have a check mark; repeat to remove the app-owned export. Centre opens a full-screen preview, where Play/Pause also toggles the selection. Select up to five custom pictures total, including any existing manual PNG/JPG files. The app never overwrites manual files or changes the currently selected firmware lock screen. After exporting, open Q2 Pod's Lock Screen settings and choose a picture. Exports remain independent of downloaded packs; removing a pack does not delete its exported lock-screen image. Exports whose source is no longer installed can be removed manually from the card's lockscreenimage folder.
 
 ## Boot animations
 
-Open the **Boot GIFs** tab to browse thumbnails and download a selected animation. GIFs and matching JPEG previews are installed into the SD card’s `.q2/bootanimations/` folder. Apply them from Q2 Pod’s Startup Screen setting. Add GIFs directly to `assets/boot_animations/`. The publishing workflow validates compatible GIFs (375×320, at most 512 KiB and 3 seconds, maximum 15 FPS), generates RGB565 store previews and updates the catalog in the same directory. GIFs are not recompressed. The installed wallpaper pack path `lockscreenimage/packs/` is unchanged.
+Add GIF files to `assets/boot_animations/`. The publishing workflow validates 375×320 GIFs (at most 512 KiB, 3 seconds and 15 FPS), generates RGB565 previews, and writes the SHA-256 catalog. Toolbox downloads from this directory and installs GIFs with JPEG previews in `.q2/bootanimations/`. Existing content releases and endpoints remain unchanged.
