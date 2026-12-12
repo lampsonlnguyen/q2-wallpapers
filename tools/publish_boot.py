@@ -44,7 +44,9 @@ def main():
         preview = path.stem + ".rgb565"
         (ROOT / preview).write_bytes(raw)
         expected.update((path.name, preview))
-        title = path.stem.removeprefix("boot_").replace("_", " ").replace("-", " ").title()
+        # Words keep capitals they already have (PS2, GameCube, iPod); lowercase ones are capitalized.
+        words = path.stem.removeprefix("boot_").replace("_", " ").replace("-", " ").split()
+        title = " ".join(w if w != w.lower() else w.capitalize() for w in words)
         rows.append(f"{path.name}\t{title}\t{hashlib.sha256(data).hexdigest()}")
     for path in ROOT.iterdir():
         if path.suffix == ".rgb565" and path.name not in expected:
