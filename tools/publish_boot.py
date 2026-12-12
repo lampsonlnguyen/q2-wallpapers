@@ -24,7 +24,9 @@ def prepare(path):
             if delay < 20:
                 delay = 100
             elapsed += delay
-            if delay < 70 or elapsed > 3000 or len(frames) >= 42:
+            # Firmware startup_fits (q2-pod patch/startup_pick.c): each frame shown 1/15 s or
+            # longer (6 hundredths: 15 fps GIFs alternate 60/70 ms) and 3 s in all.
+            if delay < 60 or elapsed > 3000:
                 raise ValueError(f"{path.name}: exceeds supported speed or duration")
             frames.append(frame.convert("RGB"))
         if not frames:
